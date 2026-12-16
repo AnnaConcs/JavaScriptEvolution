@@ -1,3 +1,4 @@
+// Lista de compras
 const entrada = require("readline-sync");
 
 
