@@ -1,6 +1,9 @@
 // Compras na cantina
 const entrada = require('readline-sync');
 
-const nome = entrada.question("Nome do cliente: ");
-const idade = entrada.questionInt("idade: ");
-const renda = entrada.questionFloat("Renda Mensal: ");
+const nomeProduto = entrada.question("Nome do produto: ");
+const preco = entrada.questionFloat("Preco: ");
+const quantidade = entrada.questionInt("Quantidade: ");
+
+const total = preco * quantidade;
+console.log(`O total da compra é: ${total}`);
