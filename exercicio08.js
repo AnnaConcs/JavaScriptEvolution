@@ -1,29 +1,26 @@
 // Sistema de autentificação
-const entrada = require('readline-sync');
+const entrada = require("readline-sync");
 
-const usuario = entrada.question("Digite o nome de usuario: ");
-const senha = entrada.question("Digite a senha: ");
 
-while (usuario !== "admin" || senha !== "1234") {
-  console.log("Acesso Negado. Tente novamente.");
-  usuario = entrada.question("Digite o nome de usuario: ");
-  senha = entrada.question("Digite a senha: ");
+let tentativas = 0;
+let acesso = false;
+
+
+while (tentativas < 3 && acesso === false) {
+    const usuario = entrada.question("Usuario: ");
+    const senha = entrada.question("Senha: ");
+
+
+    if (usuario === "admin" && senha === "1234") {
+        console.log("Acesso permitido.");
+        acesso = true;
+    } else {
+        tentativas++;
+        console.log("Dados incorretos.");
+    }
 }
-console.log("Acesso Permitido.");
 
 
-
-
-
-
-
-
-
-// const usuario = entrada.question("Digite o nome de usuário: ");
-// const senha = entrada.question("Digite a senha: ");
-
-// if (usuario === "admin" && senha === "1234") {
-//   console.log("Acesso Permitido.");
-// } else {
-//   console.log("Bloqueio.");
-// }
+if (acesso === false) {
+    console.log("Acesso bloqueado.");
+}
